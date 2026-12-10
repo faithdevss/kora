@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kora — one desktop terminal for AI coding agents like Claude Code</title>
+<meta name="description" content="Kora is a free, open-source macOS app for running AI coding-agent CLIs. Tabs and split panes, several Claude Code accounts side by side, and live context, token and weekly-usage meters. Kora never stores your credentials.">
+<link rel="canonical" href="https://faithdevss.github.io/kora/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0d0e11">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+<link rel="alternate" type="text/markdown" title="Pricing" href="pricing.md">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kora">
+<meta property="og:url" content="https://faithdevss.github.io/kora/">
+<meta property="og:title" content="Kora — every coding agent, one terminal">
+<meta property="og:description" content="Open-source macOS app for AI coding-agent CLIs: tabs, split panes, multiple accounts, and live context and usage meters. No credentials stored.">
+<meta property="og:image" content="https://faithdevss.github.io/kora/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kora terminal showing a Claude Code session with context and token meters in the status bar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kora — every coding agent, one terminal">
+<meta name="twitter:description" content="Open-source macOS app for AI coding-agent CLIs. Tabs, split panes, multiple accounts, live usage meters.">
+<meta name="twitter:image" content="https://faithdevss.github.io/kora/assets/og.png">
+
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://faithdevss.github.io/kora/#org",
+      "name": "faithdevs",
+      "description": "faithdevs develops Kora.",
+      "url": "https://github.com/faithdevss",
+      "logo": "https://faithdevss.github.io/kora/assets/logo.svg",
+      "sameAs": ["https://github.com/faithdevss"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://faithdevss.github.io/kora/#site",
+      "name": "Kora",
+      "url": "https://faithdevss.github.io/kora/",
+      "publisher": {"@id": "https://faithdevss.github.io/kora/#org"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://faithdevss.github.io/kora/#app",
+      "name": "Kora",
+      "description": "Open-source desktop app for running AI coding-agent CLIs such as Claude Code through one keyboard-first interface, with session tabs, split panes, multiple accounts and live context, token and usage telemetry.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS 10.15 or later",
+      "softwareVersion": "0.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "url": "https://faithdevss.github.io/kora/",
+      "downloadUrl": "https://github.com/faithdevss/kora",
+      "releaseNotes": "https://faithdevss.github.io/kora/changelog.html",
+      "screenshot": "https://faithdevss.github.io/kora/assets/og.png",
+      "publisher": {"@id": "https://faithdevss.github.io/kora/#org"},
+      "author": {"@id": "https://faithdevss.github.io/kora/#org"},
+      "creator": {"@id": "https://faithdevss.github.io/kora/#org"},
+      "featureList": [
+        "Runs the Claude Code CLI in structured stream-json mode",
+        "Session tabs and split view",
+        "Multiple accounts as separate CLI profiles; no credentials stored by Kora",
+        "Live context-window gauge, session tokens and weekly usage meter",
+        "Context warnings at 70% and 90% with one-click /compact",
+        "Markdown, syntax highlighting, diff viewer, image and file attachments",
+        "Cross-session full-text search and command palette",
+        "No telemetry"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is Kora?", "acceptedAnswer": {"@type": "Answer", "text": "Kora is a free, open-source macOS desktop app, developed by faithdevs, for running AI coding-agent CLIs such as Claude Code. It adds session tabs, split panes, several accounts side by side, and a status bar with live context-window, token and weekly-usage meters, while the agent CLI keeps its own login and tools."}},
+        {"@type": "Question", "name": "Is Kora a GUI for Claude Code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kora runs the real claude CLI in structured stream-json mode and renders its output as markdown, diffs and approval prompts. It adds tabs, split view, multiple accounts and usage meters on top, without replacing the CLI or its configuration."}},
+        {"@type": "Question", "name": "Can I use multiple Claude Code accounts at the same time?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each Kora account is a separate CLAUDE_CONFIG_DIR profile signed in by the CLI. Give each tab or split pane its own account and they run in parallel, for example a work Max plan next to a personal Pro plan."}},
+        {"@type": "Question", "name": "Which coding agents does Kora support?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code works today. Codex, Gemini CLI, Cursor Agent and Aider are planned: each one needs an adapter, which is a single Rust file behind Kora's AgentAdapter trait."}},
+        {"@type": "Question", "name": "Does Kora store my API key or password?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each Kora account is a separate profile directory for the agent CLI, which signs in and keeps its own credentials. Kora only records non-secret identity such as email, organization and plan."}},
+        {"@type": "Question", "name": "Is Kora free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kora is open source under the MIT license. You pay only for the agents you already use."}},
+        {"@type": "Question", "name": "Which platforms does Kora run on?", "acceptedAnswer": {"@type": "Answer", "text": "macOS 10.15 or later. Linux and Windows builds are not available yet."}},
+        {"@type": "Question", "name": "Does Kora collect telemetry?", "acceptedAnswer": {"@type": "Answer", "text": "No. Kora makes no network requests of its own; only the agent CLI you run talks to its provider."}},
+        {"@type": "Question", "name": "Is the cost shown in Kora what I actually pay?", "acceptedAnswer": {"@type": "Answer", "text": "For API-key accounts, yes. For subscription plans such as Pro or Max, Kora labels the figure as an estimated API-equivalent, because that is not what you are billed."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Kora home"><i></i>kora</a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#agents">Agents</a>
+      <a class="hide-sm" href="#accounts">Accounts</a>
+      <a class="hide-sm" href="#usage">Usage</a>
+      <a href="docs.html">Docs</a>
+      <a class="btn" href="https://github.com/faithdevss/kora">GitHub →</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <div class="pill"><span class="dot"></span>v0.1 · open source · macOS</div>
+    <h1>Every coding agent.<br>One <span>terminal</span>.</h1>
+    <p class="lede">Kora is a fast desktop app for AI coding-agent CLIs. It gives you tabs, split panes and multiple Claude Code accounts side by side, and shows context and usage live, so you always know what you're spending.</p>
+    <div class="cta">
+      <button class="copy" type="button" data-copy="git clone https://github.com/faithdevss/kora.git">
+        <span class="cmd"><b>$</b> git clone https://github.com/faithdevss/kora.git</span>
+        <span class="lbl">copy</span>
+      </button>
+      <a class="ghost" href="docs.html#install">Build &amp; install →</a>
+    </div>
+  </section>
+
+  <section id="agents" class="wrap" aria-labelledby="agents-h" style="padding-top:24px;scroll-margin-top:72px">
+    <h2 id="agents-h" class="sr">Supported agents</h2>
+    <div class="chips" role="group" aria-label="Choose an agent">
+      <button class="chip" type="button" data-agent="claude" aria-pressed="true" style="--c:#d97757"><i></i>Claude Code</button>
+      <button class="chip" type="button" data-agent="codex" aria-pressed="false" style="--c:#19c37d"><i></i>Codex <small>planned</small></button>
+      <button class="chip" type="button" data-agent="gemini" aria-pressed="false" style="--c:#4587f5"><i></i>Gemini CLI <small>planned</small></button>
+      <button class="chip" type="button" data-agent="cursor" aria-pressed="false" style="--c:#9b8cff"><i></i>Cursor Agent <small>planned</small></button>
+      <button class="chip" type="button" data-agent="aider" aria-pressed="false" style="--c:#e8a33d"><i></i>Aider <small>planned</small></button>
+    </div>
+
+    <div class="term" data-demo role="img" aria-label="Kora window: a Claude Code session adding rate limiting, with context at 74% and a compact suggestion">
+      <div class="tb">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <div class="path">~/workspace/api-gateway</div>
+        <div style="width:47px"></div>
+      </div>
+      <div class="tabs">
+        <div class="tab on"><i style="background:var(--ac)"></i><span data-f="tab">claude · gateway</span></div>
+        <div class="tab"><i style="--c:#d97757"></i>claude · personal</div>
+        <div class="tab"><i style="--c:#d97757"></i>claude · docs</div>
+      </div>
+      <div class="sb">
+        <div class="l">
+          <span class="dot" style="background:var(--ac);width:8px;height:8px"></span>
+          <span class="who" data-f="name">Claude Code</span>
+          <span class="badge ok" data-f="status">connected</span>
+          <span style="color:var(--dim)" data-f="account">work · Max</span>
+          <span style="color:var(--dim3)">·</span>
+          <span style="color:var(--dim2)" data-f="model">sonnet</span>
+        </div>
+        <div class="r">
+          <span style="display:flex;align-items:center;gap:7px"><span class="lab">CONTEXT</span><span class="meter"><span style="width:74%"></span></span><span style="color:var(--amber)">74%</span></span>
+          <span style="display:flex;align-items:center;gap:8px"><span class="lab">SESSION</span><span style="color:var(--green)">↑48.2k</span><span style="color:var(--blue)">↓12.9k</span></span>
+        </div>
+      </div>
+      <div class="body">
+        <div data-live>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="row"><span class="pr">›</span><span style="color:var(--text-bright)">add rate limiting to /v2/orders, 100 req/min per key</span></div>
+            <div class="resp"><i></i><span>I'll add a token-bucket limiter as middleware and key it on the API key header.</span></div>
+            <div class="diff">
+              <div>src/middleware/rateLimit.ts</div>
+              <div class="a">+ export const limit = bucket({ rate: 100, per: '1m' })</div>
+              <div class="a">+ router.use('/v2/orders', limit.byHeader('x-api-key'))</div>
+              <div class="d">- router.use('/v2/orders', legacyThrottle)</div>
+            </div>
+            <div class="note"><span class="dot" style="width:5px;height:5px"></span>edited 2 files · tests passing</div>
+            <div class="warn"><span>◆ Context is now 74%. Consider compacting to reduce token usage.</span><b>/compact</b></div>
+            <div class="row" style="align-items:center"><span class="pr">›</span><span style="color:var(--dim3)">/review</span><span class="caret"></span></div>
+          </div>
+        </div>
+        <div data-planned hidden>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="row"><span class="pr">›</span><span style="color:var(--text-bright)">/agents <span data-f="name"></span></span></div>
+            <div class="planned-msg"><span data-f="name"></span> is not connected yet: Kora can select it, but it has no adapter in this build.</div>
+            <div class="note" style="margin-left:0">An adapter is one Rust file. <a href="https://github.com/faithdevss/kora/blob/main/docs/adding-an-agent.md">Write one →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">Click an agent and the whole terminal recolors. Claude Code runs today, and the others are next on the roadmap.</p>
+  </section>
+
+  <section id="accounts" class="wrap feature" style="scroll-margin-top:72px">
+    <div class="copyblk">
+      <div class="eyebrow">01 — Parallel</div>
+      <h2>Two accounts. Two sessions. Zero logouts.</h2>
+      <p>Each Kora account is a separate Claude Code profile, and the CLI signs it in itself. Give each tab or split its own account, so work and personal run at the same time.</p>
+      <ul>
+        <li><span class="ic">/accounts add work</span>, then <span class="ic">/accounts login work</span> prints the sign-in command</li>
+        <li>Kora never stores a key, token or password</li>
+        <li>Background tabs keep streaming while you work elsewhere</li>
+      </ul>
+    </div>
+    <div class="panes" role="img" aria-label="Split view with two Claude Code sessions on different accounts">
+      <div>
+        <div class="bar"></div>
+        <div class="in">
+          <div class="t"><i></i>Claude Code</div>
+          <div class="m">work · Max</div>
+          <div class="u">› plan the auth migration</div>
+          <div class="m">Drafting a 4-step plan…</div>
+        </div>
+      </div>
+      <div>
+        <div class="bar off"></div>
+        <div class="in">
+          <div class="t"><i></i>Claude Code</div>
+          <div class="m">personal · Pro</div>
+          <div class="u">› review the diff on feature/search</div>
+          <div class="m">3 comments, 1 blocking</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="usage" class="wrap feature" style="scroll-margin-top:72px">
+    <div class="usage" role="img" aria-label="Kora usage panel with context, session and weekly meters">
+      <div style="color:var(--dim2)">/usage</div>
+      <div class="r"><div><span>Context window</span><span style="color:var(--amber)">74%</span></div><div class="track"><span style="width:74%;background:var(--amber)"></span></div></div>
+      <div class="r"><div><span>Weekly usage</span><span style="color:var(--blue)">41%</span></div><div class="track"><span style="width:41%;background:var(--blue)"></span></div></div>
+      <div class="r"><div><span>Session cost <small>est. API-equivalent</small></span><span style="color:var(--green)">$3.12</span></div><div class="track"><span style="width:22%;background:var(--green)"></span></div></div>
+      <div class="hint"><span>◆ Context is now 74%. Consider compacting.</span><b>/compact</b></div>
+    </div>
+    <div class="copyblk">
+      <div class="eyebrow">02 — Usage</div>
+      <h2>Know your limits before you hit them.</h2>
+      <p>The status bar always shows context, session tokens (↑ in, ↓ out) and weekly usage. At 70% context Kora suggests <span class="ic">/compact</span>. At 90% it urges a compact or a fresh tab, and it can compact for you automatically.</p>
+      <p>Cost is labeled honestly. It's real for API-key accounts and marked as an estimate for Pro and Max plans.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:140px" aria-labelledby="ess-h">
+    <div class="eyebrow" style="margin-bottom:12px">03 — The essentials</div>
+    <h2 id="ess-h" class="section-h" style="margin-bottom:28px">Keyboard-first, nothing extra.</h2>
+    <ul class="grid-ess">
+      <li><kbd>⌘T</kbd><span>Tabs</span><small>One session per tab, saved locally.</small></li>
+      <li><kbd>⌘D</kbd><span>Split view</span><small>Two sessions side by side.</small></li>
+      <li><kbd>⌘K</kbd><span>Search</span><small>Scrollback, plus full-text search across saved sessions.</small></li>
+      <li><kbd>⌘⇧P</kbd><span>Command palette</span><small>Kora's commands plus the agent's own.</small></li>
+      <li><kbd>⌘V</kbd><span>Images &amp; files</span><small>Paste or drop images, code, logs and docs.</small></li>
+      <li><kbd>↑ ↓</kbd><span>History</span><small>Recall earlier prompts and commands.</small></li>
+    </ul>
+  </section>
+
+  <section class="wrap feature" aria-labelledby="sec-h">
+    <div class="copyblk">
+      <div class="eyebrow">04 — Private by design</div>
+      <h2 id="sec-h">Your agent. Your credentials. Your machine.</h2>
+      <p>Kora wraps the CLI you already have rather than replacing it. The agent does the work, runs its own tools and keeps its own login. Kora shows you what it's doing.</p>
+    </div>
+    <ul class="grid-ess">
+      <li><span>No telemetry</span><small>Kora makes no network requests of its own.</small></li>
+      <li><span>No secrets</span><small>Accounts are CLI profiles. Tests fail if anything secret-shaped is saved.</small></li>
+      <li><span>Approvals</span><small>The agent runs in deny mode, and refused tools ask you first.</small></li>
+      <li><span>Locked webview</span><small>Strict CSP and no filesystem or shell access from the UI.</small></li>
+    </ul>
+  </section>
+
+  <section class="wrap" style="padding-top:140px" aria-labelledby="faq-h">
+    <div class="eyebrow" style="margin-bottom:12px">FAQ</div>
+    <h2 id="faq-h" class="section-h" style="margin-bottom:28px">Questions, answered.</h2>
+    <div class="faq">
+      <details open><summary>What is Kora?</summary><p>Kora is a free, open-source macOS desktop app, developed by faithdevs, for running AI coding-agent CLIs such as Claude Code. It adds session tabs, split panes, several accounts side by side, and a status bar with live context-window, token and weekly-usage meters. The agent CLI keeps its own login and tools.</p></details>
+      <details><summary>Is Kora a GUI for Claude Code?</summary><p>Yes. Kora runs the real <span class="ic">claude</span> CLI in structured stream-json mode and renders its output as markdown, diffs and approval prompts. It adds tabs, split view, multiple accounts and usage meters on top, without replacing the CLI or its configuration.</p></details>
+      <details><summary>Can I use multiple Claude Code accounts at the same time?</summary><p>Yes. Each Kora account is a separate <span class="ic">CLAUDE_CONFIG_DIR</span> profile signed in by the CLI. Give each tab or split pane its own account and they run in parallel, for example a work Max plan next to a personal Pro plan.</p></details>
+      <details><summary>Which coding agents does Kora support?</summary><p>Claude Code works today. Codex, Gemini CLI, Cursor Agent and Aider are planned. Each one needs an adapter, which is a single Rust file behind Kora's <span class="ic">AgentAdapter</span> trait. <a href="https://github.com/faithdevss/kora/blob/main/docs/adding-an-agent.md">See the guide</a>.</p></details>
+      <details><summary>Does Kora store my API key or password?</summary><p>No. Each Kora account is a separate profile directory for the agent CLI, which signs in and keeps its own credentials. Kora only records non-secret identity such as email, organization and plan.</p></details>
+      <details><summary>Is Kora free?</summary><p>Yes. Kora is open source under the MIT license. You pay only for the agents you already use.</p></details>
+      <details><summary>Which platforms does Kora run on?</summary><p>macOS 10.15 or later. Linux and Windows builds are not available yet.</p></details>
+      <details><summary>Does Kora collect telemetry?</summary><p>No. Kora makes no network requests of its own; only the agent CLI you run talks to its provider.</p></details>
+      <details><summary>Is the cost shown in Kora what I actually pay?</summary><p>For API-key accounts, yes. For subscription plans such as Pro or Max, Kora labels the figure as an estimated API-equivalent, because that is not what you are billed.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap final">
+    <h2>Stop switching windows.</h2>
+    <button class="copy" type="button" data-copy="git clone https://github.com/faithdevss/kora.git">
+      <span class="cmd"><b>$</b> git clone https://github.com/faithdevss/kora.git</span>
+      <span class="lbl">copy</span>
+    </button>
+    <p>Free and open source (MIT). Bring the agent CLIs you already use.<br>Developed by <a href="https://github.com/faithdevss">faithdevs</a>.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>kora © 2026 · MIT · developed by <a href="https://github.com/faithdevss">faithdevs</a></span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/faithdevss/kora">GitHub</a>
+      <a href="docs.html">Docs</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="llms.txt">llms.txt</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

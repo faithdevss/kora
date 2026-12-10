@@ -11,5 +11,6 @@ src-tauri/gen/
 .idea/
 .vscode/
 .claude
-docs
+docs/*
+!docs/marketing/
 resume.md

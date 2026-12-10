@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kora changelog — releases and what changed</title>
+<meta name="description" content="Every Kora release, newest first: the Claude Code adapter, multiple accounts, context and usage meters, rich content, search, settings and the open-source launch.">
+<link rel="canonical" href="https://faithdevss.github.io/kora/changelog.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0e11">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kora">
+<meta property="og:url" content="https://faithdevss.github.io/kora/changelog.html">
+<meta property="og:title" content="Kora changelog">
+<meta property="og:description" content="Every Kora release, newest first.">
+<meta property="og:image" content="https://faithdevss.github.io/kora/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Kora", "item": "https://faithdevss.github.io/kora/"},
+    {"@type": "ListItem", "position": 2, "name": "Changelog", "item": "https://faithdevss.github.io/kora/changelog.html"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap" style="max-width:1080px">
+    <a class="brand" href="./"><i></i>kora <small>/ changelog</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="docs.html">Docs</a>
+      <a href="changelog.html" aria-current="page">Changelog</a>
+      <a href="https://github.com/faithdevss/kora">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="cl">
+  <div class="cl-head">
+    <div>
+      <h1>Changelog</h1>
+      <p>Every release, newest first.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by change type">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="new" aria-pressed="false">New</button>
+      <button type="button" data-filter="improved" aria-pressed="false">Improved</button>
+      <button type="button" data-filter="fixed" aria-pressed="false">Fixed</button>
+    </div>
+  </div>
+
+  <article class="release" id="unreleased">
+    <div class="meta">
+      <span class="v">Unreleased</span>
+      <time datetime="2026-10-18">Oct 18, 2026</time>
+    </div>
+    <div>
+      <h2>Open source</h2>
+      <ul>
+        <li data-type="new"><span class="tag new">New</span><span>Kora is open source under the MIT license, with a README, contribution notes and this site.</span></li>
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span><span class="ic">/version</span> and <span class="ic">/update</span> now link to the correct GitHub releases page.</span></li>
+        <li data-type="improved"><span class="tag improved">Improved</span><span>Removed a duplicated feature-spec document and cleaned up repository metadata.</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="release" id="v0-1-0">
+    <div class="meta">
+      <span class="v">0.1.0</span>
+      <time datetime="2026-08-08">Aug 8, 2026</time>
+      <span class="latest">LATEST</span>
+    </div>
+    <div>
+      <h2>First build: Claude Code, accounts, usage and search</h2>
+      <ul>
+        <li data-type="new"><span class="tag new">New</span><span>Runs the real <span class="ic">claude</span> CLI in structured stream-json mode. Prompts, slash commands, token-by-token streaming, real token counts, cost and context window, with no terminal scraping.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span>Multiple accounts as separate <span class="ic">CLAUDE_CONFIG_DIR</span> profiles. Kora stores only email, organization and plan, never a credential.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span>Session tabs and split view. Transcripts persist to local SQLite, restore on launch, and export or import as files.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span>Context warnings at 70% and 90%, which re-arm below 60%. Suggestion chips only ever offer real commands: <span class="ic">/compact</span>, <span class="ic">/clear</span>, a new tab.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span>Weekly usage meter driven by the CLI's own rate-limit reports. Cost is shown as an API-equivalent estimate for subscription plans.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span>Markdown with tables, collapsible sections and syntax highlighting. Diff viewer with real hunk line numbers, in unified or side-by-side view.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span>Attach files and images by drag-drop, paste or picker. Code blocks copy, save, or open in your editor.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span>Scrollback search in plain, regex and fuzzy modes, plus full-text search across every saved session.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span>A global command palette, one keymap table, a Settings panel, in-app notifications and an optional auto-compact.</span></li>
+        <li data-type="new"><span class="tag new">New</span><span>Permission prompts: when the agent is refused a tool, Kora asks you and retries once you approve.</span></li>
+        <li data-type="improved"><span class="tag improved">Improved</span><span>Startup JavaScript cut by 46%, with the markdown and highlighter bundle loaded on the first response.</span></li>
+        <li data-type="improved"><span class="tag improved">Improved</span><span>Agents run in their own process group, so MCP servers and tool subprocesses don't outlive the tab. A crashed agent can be respawned with its context.</span></li>
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span>All 37 backend commands now bound and validate their inputs.</span></li>
+        <li data-type="fixed"><span class="tag fixed">Fixed</span><span>Markdown image tags are refused, so a response can't make Kora fetch a remote URL.</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <p style="margin:40px 0 0;font-size:14px;color:var(--dim2)">Full history: <a href="https://github.com/faithdevss/kora/commits/main">commits on GitHub</a>.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap" style="max-width:1080px">
+    <span>kora © 2026 · MIT · developed by <a href="https://github.com/faithdevss">faithdevs</a></span>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="docs.html">Docs</a><a href="https://github.com/faithdevss/kora">GitHub</a></nav>
+  </div>
+</footer>
+</body>
+</html>

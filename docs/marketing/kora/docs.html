@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kora docs — install, accounts, usage, commands and shortcuts</title>
+<meta name="description" content="How to build and run Kora on macOS, add multiple Claude Code accounts, read the context and usage meters, and use every Kora command, keyboard shortcut and setting.">
+<link rel="canonical" href="https://faithdevss.github.io/kora/docs.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0e11">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kora">
+<meta property="og:url" content="https://faithdevss.github.io/kora/docs.html">
+<meta property="og:title" content="Kora docs">
+<meta property="og:description" content="Install, accounts, usage meters, commands, shortcuts and settings for Kora.">
+<meta property="og:image" content="https://faithdevss.github.io/kora/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Kora documentation",
+      "description": "Install, accounts, usage meters, commands, keyboard shortcuts and settings for Kora, the desktop app for AI coding-agent CLIs.",
+      "url": "https://faithdevss.github.io/kora/docs.html",
+      "dateModified": "2026-10-18",
+      "inLanguage": "en",
+      "about": {"@id": "https://faithdevss.github.io/kora/#app"},
+      "author": {"@type": "Organization", "name": "faithdevs", "url": "https://github.com/faithdevss"},
+      "publisher": {"@type": "Organization", "name": "faithdevs", "url": "https://github.com/faithdevss"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Kora", "item": "https://faithdevss.github.io/kora/"},
+        {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://faithdevss.github.io/kora/docs.html"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#install">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap" style="max-width:1280px">
+    <a class="brand" href="./"><i></i>kora <small>/ docs</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://github.com/faithdevss/kora">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="docs">
+  <nav class="toc" aria-label="On this page">
+    <div><b>GET STARTED</b><a href="#install">Install</a><a href="#quickstart">Quick start</a></div>
+    <div><b>CORE</b><a href="#agents">Agents</a><a href="#accounts">Accounts &amp; parallel sessions</a><a href="#usage">Usage &amp; context</a><a href="#content">Files, images &amp; search</a></div>
+    <div><b>REFERENCE</b><a href="#commands">Commands</a><a href="#keys">Keyboard shortcuts</a><a href="#config">Settings &amp; environment</a><a href="#privacy">Privacy &amp; security</a><a href="#contribute">Add an agent</a></div>
+  </nav>
+
+  <main class="doc">
+    <section id="install">
+      <h1>Install</h1>
+      <p>Kora is a macOS app (10.15 or later). It wraps the agent CLIs you already have, so install and sign in to <a href="https://docs.claude.com/en/docs/claude-code">Claude Code</a> first and make sure <span class="ic">claude</span> is on your <span class="ic">PATH</span>.</p>
+      <p>Kora is in early release (v0.1) and is built from source for now. You'll need <a href="https://nodejs.org/">Node.js</a> 18+, <a href="https://rustup.rs/">Rust</a> 1.77+ and the <a href="https://v2.tauri.app/start/prerequisites/">Tauri 2 prerequisites</a> (Xcode Command Line Tools).</p>
+      <div class="code">
+        <div class="hd"><span>SHELL</span><button type="button" data-copy="git clone https://github.com/faithdevss/kora.git
+cd kora
+npm install
+npm run tauri build"><span class="lbl">copy</span></button></div>
+<pre><span class="p">$</span> git clone https://github.com/faithdevss/kora.git
+<span class="p">$</span> cd kora
+<span class="p">$</span> npm install
+<span class="p">$</span> npm run tauri build   <span class="c"># → src-tauri/target/release/bundle/macos/Kora.app</span></pre>
+      </div>
+      <p>To hack on Kora, run <span class="ic">npm run tauri dev</span> for a live-reloading window. <span class="ic">npm run dev</span> serves the UI alone in a browser, which is handy for layout work, but no agent runs there.</p>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quick start</h2>
+      <ol class="steps">
+        <li><div><b>Open Kora</b><span>A new tab starts a Claude Code session in your workspace. The status bar shows the agent, account and model, plus live context and token meters.</span></div></li>
+        <li><div><b>Type a prompt and press Enter</b><span>Responses stream in with markdown, syntax highlighting and diffs. Press <kbd>⌘.</kbd> to stop generating.</span></div></li>
+        <li><div><b>Type <span class="ic">/</span> for commands</b><span>The palette shows Kora's commands plus the active agent's own, such as <span class="ic">/compact</span> and <span class="ic">/review</span>.</span></div></li>
+        <li><div><b>Add a second account (optional)</b><span><span class="ic">/accounts add personal</span>, then <span class="ic">/accounts login personal</span>. Kora prints a sign-in command; run it in a terminal, then <span class="ic">/accounts refresh personal</span>. The credential stays with the CLI.</span></div></li>
+      </ol>
+    </section>
+
+    <section id="agents">
+      <h2>Agents</h2>
+      <p>Switch with <span class="ic">/agents</span>. Each agent brings its own accent color, models and commands, and the whole terminal recolors so you always know which one you're talking to.</p>
+      <div class="tablewrap">
+        <table class="agents-t">
+          <thead><tr><th scope="col">AGENT</th><th scope="col">VENDOR</th><th scope="col">STATUS</th></tr></thead>
+          <tbody>
+            <tr><td><i style="background:#d97757"></i>Claude Code</td><td>Anthropic</td><td><span class="tag available">available</span></td></tr>
+            <tr><td><i style="background:#19c37d"></i>Codex</td><td>OpenAI</td><td><span class="tag planned">planned</span></td></tr>
+            <tr><td><i style="background:#4587f5"></i>Gemini CLI</td><td>Google</td><td><span class="tag planned">planned</span></td></tr>
+            <tr><td><i style="background:#9b8cff"></i>Cursor Agent</td><td>Anysphere</td><td><span class="tag planned">planned</span></td></tr>
+            <tr><td><i style="background:#e8a33d"></i>Aider</td><td>Open source</td><td><span class="tag planned">planned</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Planned agents already appear in the switcher, but they say <em>not connected</em> until an adapter exists. Kora drives Claude Code in structured mode (<span class="ic">claude -p --input-format stream-json --output-format stream-json</span>), so there is no terminal scraping. The model list comes live from the CLI, not from a hard-coded table.</p>
+    </section>
+
+    <section id="accounts">
+      <h2>Accounts &amp; parallel sessions</h2>
+      <p>A Kora account is a separate Claude Code profile directory (<span class="ic">CLAUDE_CONFIG_DIR</span>). The CLI runs its own <span class="ic">auth login</span> into that directory. Kora reads back only the email, organization and plan from <span class="ic">claude auth status</span>.</p>
+      <dl class="ref">
+        <div><dt>/accounts</dt><dd>List accounts for the current agent. <span class="ic">/users</span> is an alias.</dd></div>
+        <div><dt>/accounts add &lt;name&gt;</dt><dd>Create a new profile.</dd></div>
+        <div><dt>/accounts login &lt;name&gt;</dt><dd>Print the command that signs this profile in. Run it in a terminal, then refresh.</dd></div>
+        <div><dt>/accounts &lt;name&gt;</dt><dd>Switch this session to that account. <span class="ic">switch &lt;name&gt;</span> also works.</dd></div>
+        <div><dt>/accounts refresh &lt;name&gt;</dt><dd>Re-read the identity and plan from the CLI.</dd></div>
+        <div><dt>/accounts rename &lt;name&gt; &lt;new&gt;</dt><dd>Rename an account.</dd></div>
+        <div><dt>/accounts remove &lt;name&gt;</dt><dd>Forget an account.</dd></div>
+      </dl>
+      <div class="callout"><span>→</span><span>Open a split with <kbd>⌘D</kbd>, then switch the account in one pane. Each session keeps its own agent process, so both run at once, and background tabs keep streaming.</span></div>
+    </section>
+
+    <section id="usage">
+      <h2>Usage &amp; context</h2>
+      <p>The status bar tracks the context window, session tokens (↑ in, ↓ out) and weekly usage for the active session. The weekly meter shows the utilization the CLI itself reports, never a guess. Usage is stored locally in SQLite and persists across restarts.</p>
+      <ul>
+        <li><strong>70% context:</strong> Kora suggests <span class="ic">/compact</span> or <span class="ic">/clear</span>.</li>
+        <li><strong>90% context:</strong> Kora urges a compact, a clear or a fresh tab. Turn on <strong>Auto-compact</strong> in Settings to have the agent compact itself at this point.</li>
+        <li><strong>90% of your rate limit:</strong> Kora warns you before you run out.</li>
+      </ul>
+      <p>Compaction is always done by the agent. Kora never rewrites or drops your conversation. <span class="ic">/usage</span>, <span class="ic">/statistics</span> and <span class="ic">/cost</span> open card panels. Cost is real for API-key accounts and labeled as an estimated API-equivalent for Pro and Max subscriptions.</p>
+    </section>
+
+    <section id="content">
+      <h2>Files, images &amp; search</h2>
+      <ul>
+        <li>Paste or drag images into the prompt. They reach the agent as image blocks in its own protocol.</li>
+        <li>Attach source, markdown, JSON, YAML and logs. Large files show a truncated preview before you send.</li>
+        <li>Code blocks can be copied, saved to a file, or opened in your editor (<span class="ic">$VISUAL</span> / <span class="ic">$EDITOR</span>).</li>
+        <li>Markdown is rendered with syntax highlighting and a diff viewer, and is sanitized so remote images can't leak data.</li>
+        <li><kbd>⌘K</kbd> searches this session's scrollback. <kbd>⌘⇧P</kbd> opens the global palette, which also searches every saved session.</li>
+      </ul>
+    </section>
+
+    <section id="commands">
+      <h2>Commands</h2>
+      <p>Type these in the prompt. Any other slash command the agent supports (for example <span class="ic">/compact</span>, <span class="ic">/clear</span>, <span class="ic">/review</span>, <span class="ic">/init</span>) goes straight to the agent.</p>
+      <dl class="ref">
+        <div><dt>/help</dt><dd>List every command available right now.</dd></div>
+        <div><dt>/agents</dt><dd>Switch coding agent.</dd></div>
+        <div><dt>/accounts, /users</dt><dd>List, add, sign in to or switch accounts.</dd></div>
+        <div><dt>/models, /model</dt><dd>Pick a model the current agent offers.</dd></div>
+        <div><dt>/usage</dt><dd>Context, session and weekly meters with suggestions.</dd></div>
+        <div><dt>/statistics, /cost</dt><dd>Session statistics and cost.</dd></div>
+        <div><dt>/session</dt><dd>Save, list, rename, pin, archive, export and import sessions.</dd></div>
+        <div><dt>/search</dt><dd>Search the scrollback.</dd></div>
+        <div><dt>/tab, /split</dt><dd>Open a new session, or toggle split view.</dd></div>
+        <div><dt>/stop</dt><dd>Interrupt the agent.</dd></div>
+        <div><dt>/respawn</dt><dd>Restart a crashed agent, resuming its context.</dd></div>
+        <div><dt>/settings, /theme</dt><dd>Open settings.</dd></div>
+        <div><dt>/version, /update</dt><dd>Show the build and where to get a newer release.</dd></div>
+      </dl>
+    </section>
+
+    <section id="keys">
+      <h2>Keyboard shortcuts</h2>
+      <p>⌘ on macOS. Every binding is defined in one table (<span class="ic">src/state/keymap.ts</span>).</p>
+      <ul class="keys">
+        <li>Search this session<kbd>⌘K</kbd></li>
+        <li>Command palette<kbd>⌘⇧P</kbd></li>
+        <li>New session<kbd>⌘T</kbd></li>
+        <li>Close session<kbd>⌘W</kbd></li>
+        <li>Next session<kbd>⌘⌥→</kbd></li>
+        <li>Previous session<kbd>⌘⌥←</kbd></li>
+        <li>Toggle split view<kbd>⌘D</kbd></li>
+        <li>Stop generating<kbd>⌘.</kbd></li>
+        <li>Clear the context<kbd>⌘L</kbd></li>
+        <li>Command history<kbd>⌘R</kbd></li>
+        <li>Copy last response<kbd>⌘⇧C</kbd></li>
+        <li>Paste into prompt<kbd>⌘⇧V</kbd></li>
+        <li>Settings<kbd>⌘,</kbd></li>
+        <li>Show help<kbd>⌘/</kbd></li>
+        <li>Previous / next prompt<kbd>↑ ↓</kbd></li>
+      </ul>
+    </section>
+
+    <section id="config">
+      <h2>Settings &amp; environment</h2>
+      <p>The Settings panel (<kbd>⌘,</kbd>) writes <span class="ic">settings.json</span> in Kora's data directory, <span class="ic">~/Library/Application Support/dev.faithdevs.kora/</span>. Sessions and usage live alongside it in SQLite. The settings file holds preferences only and cannot hold a secret.</p>
+      <div class="code">
+        <div class="hd"><span>settings.json</span></div>
+<pre>{
+  <span class="k">"theme"</span>: <span class="s">"kora-dark"</span>,
+  <span class="k">"fontSize"</span>: <span class="n">13</span>,            <span class="c">// 9–24 px</span>
+  <span class="k">"fontFamily"</span>: <span class="s">""</span>,           <span class="c">// empty = bundled JetBrains Mono</span>
+  <span class="k">"density"</span>: <span class="s">"comfortable"</span>,  <span class="c">// or "compact"</span>
+  <span class="k">"glow"</span>: <span class="n">true</span>,
+  <span class="k">"statusBar"</span>: <span class="n">true</span>,
+  <span class="k">"defaultAgent"</span>: <span class="s">"claude"</span>,
+  <span class="k">"defaultModel"</span>: <span class="n">null</span>,
+  <span class="k">"autoCompact"</span>: <span class="n">false</span>,
+  <span class="k">"notifications"</span>: { … }
+}</pre>
+      </div>
+      <dl class="ref">
+        <div><dt>KORA_CLAUDE_BIN</dt><dd>Path to the <span class="ic">claude</span> executable if it is not on <span class="ic">PATH</span>.</dd></div>
+        <div><dt>KORA_DATA_DIR</dt><dd>Use a different data directory.</dd></div>
+        <div><dt>KORA_TIMING=1</dt><dd>Print how long the window took to appear.</dd></div>
+      </dl>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy &amp; security</h2>
+      <ul>
+        <li><strong>No telemetry.</strong> Kora makes no network requests of its own. <span class="ic">/update</span> only shows you the releases page.</li>
+        <li><strong>No credentials.</strong> Accounts are CLI profile directories, and tests fail if anything secret-shaped lands in Kora's account or settings files.</li>
+        <li><strong>Approvals.</strong> The agent runs in its default deny mode. When it is refused a tool, Kora shows an approval prompt and retries once you approve.</li>
+        <li><strong>Locked-down UI.</strong> The webview has no filesystem, shell, HTTP or clipboard capability, and runs under a strict Content Security Policy.</li>
+        <li><strong>No shell injection.</strong> Agents are spawned with an argv array, never a shell string.</li>
+      </ul>
+    </section>
+
+    <section id="contribute">
+      <h2>Add an agent</h2>
+      <p>Adding an agent takes one new Rust file, one registry line and a test file. It needs no changes to the process manager, the Tauri commands or any TypeScript. Implement <span class="ic">AgentAdapter</span> (spawn spec, line parser, prompt encoder, capabilities, optional multi-account hooks) and register it.</p>
+      <p><a href="https://github.com/faithdevss/kora/blob/main/docs/adding-an-agent.md">Read the adapter guide →</a> Adapters for Codex, Gemini CLI and Aider are the most valuable contributions right now.</p>
+    </section>
+
+    <div class="doc-foot">
+      <span>Last updated <time datetime="2026-10-18">Oct 18, 2026</time></span>
+      <a href="https://github.com/faithdevss/kora/edit/main/docs/marketing/kora/docs.html">Edit this page on GitHub</a>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap" style="max-width:1280px">
+    <span>kora © 2026 · MIT · developed by <a href="https://github.com/faithdevss">faithdevs</a></span>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="changelog.html">Changelog</a><a href="https://github.com/faithdevss/kora">GitHub</a></nav>
+  </div>
+</footer>
+</body>
+</html>
