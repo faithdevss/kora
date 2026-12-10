@@ -4,6 +4,8 @@
 
 Kora wraps the agent CLI you already have rather than reimplementing it. The agent does the work, owns its own credentials and config, and runs its own tools. Kora shows what it is doing and lets you steer it.
 
+**Website:** [faithdevss.github.io/kora](https://faithdevss.github.io/kora/) · [Docs](https://faithdevss.github.io/kora/docs.html) · [Changelog](https://faithdevss.github.io/kora/changelog.html)
+
 > **Status: early (v0.1).** Claude Code is the only agent with a working adapter today. Codex, Gemini CLI, Cursor Agent and Aider appear in the agent switcher but are not connected yet. See [Adding an agent](#adding-an-agent). Kora currently targets **macOS**.
 
 ## Features
@@ -140,7 +142,20 @@ Repository layout:
 
 - `src/` is the React frontend. `src-tauri/` is the Rust backend.
 - `docs/` holds feature specs, the agent guide, and the original interactive design prototype (`docs/design/`).
+- `docs/marketing/kora/` is the static marketing site (plain HTML, CSS and JS, no build step).
 - `plan/` holds the phased build plan, including the spike results behind key design decisions (for example, why Kora uses structured stream-json instead of a PTY).
+
+### Website
+
+The marketing site in `docs/marketing/kora/` is deployed to GitHub Pages by `.github/workflows/marketing-pages.yml`. It deploys on every push to `main` that changes files under that folder, and you can also start it from **Actions → Marketing site → Run workflow**. In the repository settings, **Pages → Source** must be set to **GitHub Actions**.
+
+To preview it locally:
+
+```bash
+python3 -m http.server -d docs/marketing/kora 8000
+```
+
+To redeploy, start a new workflow run. Don't use **Re-run jobs**: a re-run keeps the earlier `github-pages` artifact, and `deploy-pages` fails with "Multiple artifacts named "github-pages"".
 
 ## Contributing
 
